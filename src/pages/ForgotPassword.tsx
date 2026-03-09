@@ -9,9 +9,7 @@ const ForgotPassword = () => {
 
   return (
     <>
-      {step === 1 && (
-        <ForgotPasswordForm setStep={setStep} setEmail={setEmail} />
-      )}
+      {step === 1 && (<ForgotPasswordForm setStep={setStep} setEmail={setEmail} />)}
       {step === 2 && <VerifyOtpForm setStep={setStep} email={email} />}
       {step === 3 && <ResetPasswordForm email={email} />}
     </>

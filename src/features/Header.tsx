@@ -52,7 +52,7 @@ const Header = () => {
   return (
     <Box alignItems="center" paddingX="20px" bg="white">
       <Flex justify="space-between" align="center">
-        <Button bg="transparent" onClick={toggleSidebarState}>
+        <Button bg="transparent" onClick={toggleSidebarState} >
           <Icon role="button" height="30px" width="30px" as={MdMenu} />
         </Button>
 

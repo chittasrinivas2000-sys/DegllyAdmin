@@ -47,6 +47,8 @@ const AboutList = () => {
     page: currentOffset + 1,
   });
 
+
+
   const transformedResults =
     response?.results?.map((item: any) => ({
       ...item,

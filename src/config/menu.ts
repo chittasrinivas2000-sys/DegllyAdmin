@@ -73,4 +73,10 @@ export const sidebarMenu = [
     link: "/why-choose-us",
     isHome: true,
   },
+  {
+    name: "Employee",
+    icon: FaUsers,
+    link: "/employees",
+    isHome: true,
+  },
 ];

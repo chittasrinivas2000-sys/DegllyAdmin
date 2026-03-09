@@ -6,26 +6,23 @@ import {
   Th,
   Thead,
   Tr,
+  IconButton,
 } from "@chakra-ui/react";
 import { DatatableProps } from "../../types/datatable";
-import TableRow from "./TableRow";
+import { MdEdit, MdDelete } from "react-icons/md";
 
-interface DatatablePropsWithClick extends DatatableProps {
-  onRowClick?: (id: string) => void;
+interface DatatablePropsWithActions extends DatatableProps {
+  onEdit?: (index: number) => void;
+  onDelete?: (index: number) => void;
 }
 
 const Datatable = ({
   thead,
   data,
   tbody,
-  onRowClick,
-}: DatatablePropsWithClick) => {
-  const handleRowClick = (id: string) => {
-    if (onRowClick) {
-      onRowClick(id);
-    }
-  };
-
+  onEdit,
+  onDelete,
+}: DatatablePropsWithActions) => {
   return (
     <TableContainer borderRadius="10px">
       <Table variant="simple">
@@ -40,19 +37,33 @@ const Datatable = ({
         </Thead>
         <Tbody>
           {data?.results?.map((item: any, i: number) => (
-            <Tr
-              key={i}
-              onClick={() => handleRowClick(item.id)}
-              cursor={onRowClick ? "pointer" : "default"}
-            >
+            <Tr key={i}>
               {tbody.map((tb, j) => (
                 <Td key={j} isNumeric={tb.isNumeric}>
-                  <TableRow
-                    id={item.id}
-                    value={item[tb.key]}
-                    {...tb}
-                    currentPage={data?.page}
-                  />
+                  {tb.type === "actions" ? (
+                    <>
+                      <IconButton
+                        aria-label="Edit"
+                        icon={<MdEdit />}
+                        mr={2}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onEdit && onEdit(i);
+                        }}
+                      />
+                      <IconButton
+                        aria-label="Delete"
+                        icon={<MdDelete />}
+                        colorScheme="red"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onDelete && onDelete(i);
+                        }}
+                      />
+                    </>
+                  ) : (
+                    item[tb.key]
+                  )}
                 </Td>
               ))}
             </Tr>

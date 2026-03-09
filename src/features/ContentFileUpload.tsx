@@ -86,7 +86,7 @@ const ContentFileUpload = ({
       setIsUploading(true);
       setCropperVisible(false);
       uploadFile(croppedFile);
-    } catch (error) {}
+    } catch (error) { }
   };
 
   const uploadFile = async (fileToUpload: File) => {
